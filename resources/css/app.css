@@ -1,3 +1,210 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+/* ==========================================================
+   HOLOGRAM ENTRY
+========================================================== */
+
+
+@keyframes holoIn {
+
+    from {
+
+        opacity:0;
+
+        transform:
+            scale(0.6)
+            translateY(80px);
+
+        filter:
+            blur(20px);
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+        transform:
+            scale(1)
+            translateY(0);
+
+        filter:
+            blur(0);
+
+    }
+
+}
+
+
+
+
+
+/* ==========================================================
+   SCANNER LINE
+========================================================== */
+
+
+@keyframes scan {
+
+
+    from {
+
+        top:-10%;
+
+    }
+
+
+    to {
+
+        top:110%;
+
+    }
+
+}
+
+
+
+
+
+/* ==========================================================
+   PROJECTION DATA PARTICLE
+========================================================== */
+
+
+@keyframes beamRise {
+
+
+    0% {
+
+        transform:
+
+            translateY(40px)
+            scale(.5);
+
+
+        opacity:0;
+
+    }
+
+
+
+    35% {
+
+
+        opacity:1;
+
+
+    }
+
+
+
+    100% {
+
+
+        transform:
+
+            translateY(-350px)
+            scale(1.4);
+
+
+        opacity:0;
+
+
+    }
+
+
+}
+
+
+
+.projection-particle {
+
+
+    animation-name:
+    beamRise;
+
+
+    animation-timing-function:
+    linear;
+
+
+    animation-iteration-count:
+    infinite;
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================================
+   HOLOGRAM SCAN RING
+========================================================== */
+
+
+@keyframes scanMove {
+
+
+    0% {
+
+
+        transform:
+
+            translateY(70px)
+            scale(.8);
+
+
+
+        opacity:.2;
+
+
+    }
+
+
+
+    50% {
+
+
+        opacity:1;
+
+
+    }
+
+
+
+    100% {
+
+
+        transform:
+
+            translateY(-120px)
+            scale(1.4);
+
+
+
+        opacity:0;
+
+
+    }
+
+
+}
+
+
+
+.projection-scanner {
+
+
+    animation:
+
+        scanMove 3s linear infinite;
+
+
+}

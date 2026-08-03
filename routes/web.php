@@ -1,23 +1,42 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+/*
+|--------------------------------------------------------------------------
+| LUR DEVELOPMENT MODE
+|--------------------------------------------------------------------------
+|
+| Landing dan Entity lama sementara dinonaktifkan.
+| Seluruh sistem langsung masuk ke LUR Interface.
+|
+*/
+
 Route::get('/', function () {
-    return Inertia::render('AINCC/Core/Screens/Landing');
-});
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+    return Inertia::render('LURInterface');
 
-Route::middleware('auth')->group(function () {
+})->name('home');
 
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-});
+Route::get('/lur', function () {
+
+    return Inertia::render('LURInterface');
+
+})->name('lur');
+
+
+/*
+|--------------------------------------------------------------------------
+| LEGACY (OFF)
+|--------------------------------------------------------------------------
+*/
+
+// use App\Http\Controllers\AINCCController;
+
+// Route::get('/', [AINCCController::class, 'landing']);
+
+// Route::get('/aincc/entity', [AINCCController::class, 'entity']);
 
 require __DIR__.'/auth.php';
